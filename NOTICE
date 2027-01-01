@@ -1,0 +1,33 @@
+eikogram-visio
+Copyright (c) 2026, Ribose Inc.
+
+eikogram-visio is the Visio VSDX/VSDM/VSSX package model and its projection
+onto the Eikogram Drawing Model (the `eikogram` crate), part of the Eikogram
+and Claricle vector-document program.
+
+It builds on the following works:
+
+  eikogram       https://github.com/eikogram/eikogram-rs
+                 BSD-2-Clause, Copyright (c) 2026, Ribose Inc.
+                 The Eikogram Drawing Model (`Drawing`, `ToDrawing`,
+                 `LossReport`).
+
+  eikogram-svg   https://github.com/eikogram/eikogram-svg-rs
+                 BSD-2-Clause, Copyright (c) 2026, Ribose Inc.
+                 The SVG model, the Drawing -> SVG projection, and the SVG
+                 ingestion projection used for embedded SVG payloads.
+
+  eikogram-emf   https://github.com/eikogram/eikogram-emf
+                 BSD-2-Clause, Copyright (c) 2026, Ribose Inc.
+                 Optional (`embedded` feature): the EMF record model and its
+                 Drawing projection used for embedded EMF payloads.
+
+Third-party dependencies (all under permissive licenses):
+
+  quick-xml      MIT
+  zip            MIT (deflate backend through flate2 / miniz_oxide, MIT)
+  thiserror      MIT OR Apache-2.0
+
+Microsoft Visio and VSDX are trademarks or file formats defined by Microsoft
+Corporation. This project is not affiliated with or endorsed by Microsoft.
+It implements parsing of the published Visio XML package format.

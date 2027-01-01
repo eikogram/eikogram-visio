@@ -1,0 +1,42 @@
+[package]
+name = "eikogram-visio"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+repository = "https://github.com/eikogram/eikogram-visio"
+homepage = "https://github.com/eikogram/eikogram-visio"
+description = "Visio VSDX/VSDM/VSSX package model, a typed Visio drawing model, and the Eikogram Drawing Model projection (Visio -> Drawing -> SVG)"
+readme = "README.md"
+keywords = ["visio", "vsdx", "vector", "graphics", "conversion"]
+categories = ["graphics", "parser-implementations", "multimedia::images"]
+
+[features]
+default = []
+# Embedded EMF media payloads project through the eikogram-emf Drawing
+# projection. Embedded SVG payloads always project through eikogram-svg,
+# which is already a required dependency for the Drawing -> SVG projection.
+embedded = ["dep:eikogram-emf"]
+
+[dependencies]
+# The Eikogram Drawing Model. The gradient/alpha paint vocabulary is enabled
+# unconditionally so the crate keeps compiling when another crate in the
+# build graph (eikogram-emf, claricle) turns it on through feature
+# unification.
+eikogram = { version = "0.1.7", features = ["gradients"] }
+# The SVG model stack: Drawing -> SVG projection (`drawing_to_svg`) and
+# embedded SVG payload ingestion (`svg_to_eikogram`). No raw SVG strings are
+# built in this crate.
+eikogram-svg = { version = "0.2.3", features = ["gradients"] }
+# Minimal pure-Rust XML and ZIP readers (`quick-xml` is MIT, `zip` is MIT and
+# only its pure-Rust deflate backend is enabled).
+quick-xml = "0.36"
+zip = { version = "2.6", default-features = false, features = ["deflate"] }
+thiserror = "2"
+eikogram-emf = { version = "0.1.1", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
